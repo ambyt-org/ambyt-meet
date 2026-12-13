@@ -3,6 +3,8 @@ import { getServerSession } from "@calcom/features/auth/lib/getServerSession";
 import getBookingInfo from "@calcom/features/bookings/lib/getBookingInfo";
 import { BookingRepository } from "@calcom/features/bookings/repositories/BookingRepository";
 import { getDefaultEvent } from "@calcom/features/eventtypes/lib/defaultEvents";
+import { findDynamicGroupTemplate } from "@calcom/features/eventtypes/lib/dynamicGroupTemplate";
+import { EventTypeRepository } from "@calcom/features/eventtypes/repositories/eventTypeRepository";
 import { getBrandingForEventType } from "@calcom/features/profile/lib/getBranding";
 import { shouldHideBrandingForEvent } from "@calcom/features/profile/lib/hideBranding";
 import { parseRecurringEvent } from "@calcom/lib/isRecurringEvent";
@@ -95,8 +97,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     });
   }
 
+  // ambyt: group bookings from a template event (dynamicGroupTemplate.ts) show the template's title and
+  // description instead of the generic "Group Meeting"; the organizer is the first member of the link.
+  const dynamicGroupTemplate = !bookingInfoRaw.eventTypeId
+    ? await findDynamicGroupTemplate({
+        eventTypeRepo: new EventTypeRepository(prisma),
+        users: bookingInfoRaw.user?.username ?? undefined,
+        slug: eventTypeSlug,
+      })
+    : null;
   const eventTypeRaw = !bookingInfoRaw.eventTypeId
-    ? getDefaultEvent(eventTypeSlug || "")
+    ? {
+        ...getDefaultEvent(eventTypeSlug || ""),
+        ...(dynamicGroupTemplate
+          ? {
+              title: dynamicGroupTemplate.title,
+              eventName: dynamicGroupTemplate.eventName ?? dynamicGroupTemplate.title,
+              description: dynamicGroupTemplate.description ?? "",
+              length: dynamicGroupTemplate.length,
+            }
+          : {}),
+      }
     : await getEventTypesFromDB(bookingInfoRaw.eventTypeId);
   if (!eventTypeRaw) {
     return {

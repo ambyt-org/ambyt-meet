@@ -89,8 +89,9 @@ export const EventDuration = ({
     return () => clearTimeout(timeout);
   }, [selectedDuration, isEmbed]);
 
-  if (!event?.metadata?.multipleDuration && !isDynamicEvent)
-    return <>{getDurationFormatted(event.length, t)}</>;
+  // ambyt: the stock group event carries its own multipleDuration; a group link backed by a template
+  // event has a fixed duration and must not fall back to the picker below.
+  if (!event?.metadata?.multipleDuration) return <>{getDurationFormatted(event.length, t)}</>;
 
   const durations = event?.metadata?.multipleDuration || [15, 30, 60, 90];
   const hideDurationSelector = event?.metadata?.hideDurationSelectorInBookingPage;
