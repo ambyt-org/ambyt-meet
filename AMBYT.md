@@ -13,6 +13,9 @@ Unsere Änderungen liegen auf dem Branch `ambyt`, `main` bleibt ein unverändert
 | Werbung ausblenden gilt auch für Gruppenlinks | `bookings-single-view.getServerSideProps.tsx` (`getHideBranding`) | Upstream zeigt nach Gruppenbuchungen immer die Werbezeile. Ausgeblendet wird pro Person über `users.hideBranding = true` (in der Oberfläche gesperrt, direkt in der Datenbank setzen) |
 | Name „ambyt“ statt Cal.diy | `Dockerfile` (`NEXT_PUBLIC_APP_NAME`), `.github/workflows/ambyt-docker.yml` | Tab-Titel und Texte zeigen ambyt |
 | ambyt-Favicon | `apps/web/public/` (favicon, apple-touch-icon, android-chrome, mstile) | Aus `ambyt-website/public/favicon.svg` erzeugt. Nicht ersetzt: `mstile-310x150.png`, `safari-pinned-tab.svg` |
+| Kein Cal.diy-Logo unter den Mails | `packages/emails/src/components/EmailBodyLogo.tsx` | Greift, wenn `NEXT_PUBLIC_APP_NAME=ambyt` gesetzt ist |
+| Gruppenbuchung zeigt auch später den Event-Titel | `bookings-single-view.getServerSideProps.tsx`, `packages/features/bookings/lib/getUserBooking.ts` (`dynamicEventSlugRef`) | Ohne `eventTypeSlug` im Link stand dort „Group Meeting“ |
+| Tab-Titel ohne leeres „\| \|“ bei Gruppenlinks | `apps/web/app/(booking-page-wrapper)/[user]/[type]/page.tsx` | Gruppenlinks haben keinen Profilnamen |
 
 Alle Stellen im Code sind mit `ambyt:` kommentiert.
 

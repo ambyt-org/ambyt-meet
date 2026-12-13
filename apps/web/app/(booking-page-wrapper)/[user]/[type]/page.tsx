@@ -53,7 +53,9 @@ export const generateMetadata = async ({ params, searchParams }: PageProps): Pro
   const decodedParams = decodeParams(await params);
   const metadata = await generateMeetingMetadata(
     meeting,
-    (t) => `${rescheduleUid && !!booking ? t("reschedule") : ""} ${title} | ${profileName}`,
+    // ambyt: group links have no profile name, so skip the empty "| " segment
+    (t) =>
+      `${rescheduleUid && !!booking ? t("reschedule") : ""} ${title}${profileName ? ` | ${profileName}` : ""}`,
     (t) => `${rescheduleUid ? t("reschedule") : ""} ${title}`,
     isBrandingHidden,
     WEBAPP_URL,

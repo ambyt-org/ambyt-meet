@@ -6,6 +6,8 @@ import Row from "./Row";
 const CommentIE = ({ html = "" }) => <RawHtml html={`<!--[if mso | IE]>${html}<![endif]-->`} />;
 
 const EmailBodyLogo = () => {
+  // ambyt: no product logo in the footer of outgoing mails
+  if (process.env.NEXT_PUBLIC_APP_NAME === "ambyt") return null;
   const image = `${WEBAPP_URL}/emails/logo.png`;
 
   return (

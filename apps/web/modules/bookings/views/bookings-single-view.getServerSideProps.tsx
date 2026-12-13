@@ -61,7 +61,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const parsedQuery = querySchema.safeParse(context.query);
 
   if (!parsedQuery.success) return { notFound: true } as const;
-  const { eventTypeSlug } = parsedQuery.data;
   let { uid, seatReferenceUid } = parsedQuery.data;
 
   const maybeBookingUidFromSeat = await maybeGetBookingUidFromSeat(prisma, uid);
@@ -69,6 +68,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   if (maybeBookingUidFromSeat.seatReferenceUid) seatReferenceUid = maybeBookingUidFromSeat.seatReferenceUid;
 
   const { bookingInfoRaw, bookingInfo } = await getBookingInfo(uid);
+  // ambyt: a group booking opened later from its link has no eventTypeSlug in the query, so fall back
+  // to the slug stored on the booking to keep the template title instead of "Group Meeting".
+  const eventTypeSlug = parsedQuery.data.eventTypeSlug || bookingInfoRaw?.dynamicEventSlugRef || undefined;
 
   if (!bookingInfoRaw) {
     return {
