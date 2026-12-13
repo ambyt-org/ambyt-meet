@@ -6,7 +6,7 @@ import { getDefaultEvent } from "@calcom/features/eventtypes/lib/defaultEvents";
 import { findDynamicGroupTemplate } from "@calcom/features/eventtypes/lib/dynamicGroupTemplate";
 import { EventTypeRepository } from "@calcom/features/eventtypes/repositories/eventTypeRepository";
 import { getBrandingForEventType } from "@calcom/features/profile/lib/getBranding";
-import { shouldHideBrandingForEvent } from "@calcom/features/profile/lib/hideBranding";
+import { getHideBranding, shouldHideBrandingForEvent } from "@calcom/features/profile/lib/hideBranding";
 import { parseRecurringEvent } from "@calcom/lib/isRecurringEvent";
 import { markdownToSafeHTML } from "@calcom/lib/markdownToSafeHTML";
 import { maybeGetBookingUidFromSeat } from "@calcom/lib/server/maybeGetBookingUidFromSeat";
@@ -143,7 +143,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       if (bookingInfoRaw.user) {
         eventTypeRaw.users.push({
           ...bookingInfoRaw.user,
-          hideBranding: false,
+          // ambyt: respect the host's hideBranding setting for group link bookings
+          hideBranding: await getHideBranding({ userId: bookingInfoRaw.user.id }),
           theme: null,
           brandColor: null,
           darkBrandColor: null,

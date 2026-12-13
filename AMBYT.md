@@ -9,6 +9,10 @@ Unsere Änderungen liegen auf dem Branch `ambyt`, `main` bleibt ein unverändert
 |---|---|---|
 | Gäste-Feld auch bei Gruppenlinks | `apps/web/modules/bookings/components/BookEventForm/BookingFields.tsx`, `packages/features/eventtypes/lib/defaultEvents.ts` (`disableGuests`) | Leads bringen oft Kollegen mit. Der Server nimmt Gäste bei Gruppenlinks schon an, nur Formular und Vorlage des Gruppen-Events blendeten das Feld aus |
 | Gruppenlink übernimmt das gleichnamige Event der ersten Person | `packages/features/eventtypes/lib/dynamicGroupTemplate.ts` (neu, mit Test), `getPublicEvent.ts`, `handleNewBooking/getEventType.ts`, `RegularBookingService.ts`, `slots/util.ts`, `eventTypeRepository.ts`, `apps/web/server/lib/[user]/[type]/getServerSideProps.ts` und `event-meta/Duration.tsx` (feste Dauer statt Auswahl), `bookings-single-view.getServerSideProps.tsx` (Titel auf der Bestätigungsseite) | Cal.diy hat keine Teams. `/konrad+kerem/erstgespraech` zeigt nur Zeiten, an denen beide frei sind. Titel, Dauer und Buchungsfragen kommen aus Konrads Event `erstgespraech` |
+| Kein Google-Spam-Hinweis auf der Bestätigungsseite | `apps/web/modules/bookings/views/bookings-single-view.tsx` | Der Hinweis erschien bei jedem Gmail-Teilnehmer und verlinkte auf einen Cal.com-Blog |
+| Werbung ausblenden gilt auch für Gruppenlinks | `bookings-single-view.getServerSideProps.tsx` (`getHideBranding`) | Upstream zeigt nach Gruppenbuchungen immer die Werbezeile. Ausgeblendet wird pro Person über `users.hideBranding = true` (in der Oberfläche gesperrt, direkt in der Datenbank setzen) |
+| Name „ambyt“ statt Cal.diy | `Dockerfile` (`NEXT_PUBLIC_APP_NAME`), `.github/workflows/ambyt-docker.yml` | Tab-Titel und Texte zeigen ambyt |
+| ambyt-Favicon | `apps/web/public/` (favicon, apple-touch-icon, android-chrome, mstile) | Aus `ambyt-website/public/favicon.svg` erzeugt. Nicht ersetzt: `mstile-310x150.png`, `safari-pinned-tab.svg` |
 
 Alle Stellen im Code sind mit `ambyt:` kommentiert.
 
