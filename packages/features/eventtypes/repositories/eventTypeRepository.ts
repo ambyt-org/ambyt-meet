@@ -1098,6 +1098,28 @@ export class EventTypeRepository implements IEventTypesRepository {
     });
   }
 
+  async findFirstByOwnerUsernameAndSlug({ username, slug }: { username: string; slug: string }) {
+    return this.prismaClient.eventType.findFirst({
+      where: {
+        slug,
+        teamId: null,
+        owner: {
+          username,
+          organizationId: null,
+        },
+      },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        eventName: true,
+        description: true,
+        length: true,
+        bookingFields: true,
+      },
+    });
+  }
+
   async findFirstEventTypeId({ slug, teamId, userId }: { slug: string; teamId?: number; userId?: number }) {
     // Use compound unique keys when available for optimal performance
     // Note: teamId and userId are mutually exclusive - never both provided

@@ -37,6 +37,10 @@ import type { BookingRepository } from "@calcom/features/bookings/repositories/B
 import type { BusyTimesService } from "@calcom/features/busyTimes/services/getBusyTimes";
 import type { getBusyTimesService } from "@calcom/features/di/containers/BusyTimes";
 import { getDefaultEvent } from "@calcom/features/eventtypes/lib/defaultEvents";
+import {
+  applyDynamicGroupTemplate,
+  findDynamicGroupTemplate,
+} from "@calcom/features/eventtypes/lib/dynamicGroupTemplate";
 import type { EventTypeRepository } from "@calcom/features/eventtypes/repositories/eventTypeRepository";
 import type { PrismaOOORepository } from "@calcom/features/ooo/repositories/PrismaOOORepository";
 import type { IRedisService } from "@calcom/features/redis/IRedisService";
@@ -184,7 +188,19 @@ export class AvailableSlotsService {
       // never happens as it's guarded by our Zod Schema refine, but for clear type safety we throw an Error if the eventTypeSlug isn't given.
       throw new Error("Event type slug is required in dynamic booking.");
     }
-    const dynamicEventType = getDefaultEvent(input.eventTypeSlug);
+    // ambyt: same template as the booking page, so slot length matches the template's duration.
+    const dynamicGroupTemplate =
+      isValidOrgDomain && currentOrgDomain
+        ? null
+        : await findDynamicGroupTemplate({
+            eventTypeRepo: this.dependencies.eventTypeRepo,
+            users: input.usernameList,
+            slug: input.eventTypeSlug,
+          });
+    const dynamicEventType = applyDynamicGroupTemplate(
+      getDefaultEvent(input.eventTypeSlug),
+      dynamicGroupTemplate
+    );
 
     const userRepo = this.dependencies.userRepo;
     const usersForDynamicEventType = await userRepo.findManyUsersForDynamicEventType({

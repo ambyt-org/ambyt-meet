@@ -524,6 +524,7 @@ async function handler(
   const eventType = await getEventType({
     eventTypeId: rawBookingData.eventTypeId,
     eventTypeSlug: rawBookingData.eventTypeSlug,
+    users: rawBookingData.user,
   });
 
   // Early validation: Check reschedule restrictions if rescheduling

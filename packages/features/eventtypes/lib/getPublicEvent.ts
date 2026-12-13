@@ -6,6 +6,11 @@ import { eventTypeMetaDataSchemaWithTypedApps } from "@calcom/app-store/zod-util
 import dayjs from "@calcom/dayjs";
 import { getBookingFieldsWithSystemFields } from "@calcom/features/bookings/lib/getBookingFields";
 import { getDefaultEvent, getUsernameList } from "@calcom/features/eventtypes/lib/defaultEvents";
+import {
+  applyDynamicGroupTemplate,
+  findDynamicGroupTemplate,
+} from "@calcom/features/eventtypes/lib/dynamicGroupTemplate";
+import { EventTypeRepository } from "@calcom/features/eventtypes/repositories/eventTypeRepository";
 import { UserRepository } from "@calcom/features/users/repositories/UserRepository";
 import { getOrgOrTeamAvatar, getPlaceholderAvatar } from "@calcom/lib/defaultAvatarImage";
 import { getUserAvatarUrl } from "@calcom/lib/getAvatarUrl";
@@ -309,7 +314,14 @@ export const getPublicEvent = async (
         usernameList.indexOf(a.username ?? "") - usernameList.indexOf(b.username ?? "")
     );
 
-    const defaultEvent = getDefaultEvent(eventSlug);
+    const dynamicGroupTemplate = org
+      ? null
+      : await findDynamicGroupTemplate({
+          eventTypeRepo: new EventTypeRepository(prisma),
+          users: usernameList,
+          slug: eventSlug,
+        });
+    const defaultEvent = applyDynamicGroupTemplate(getDefaultEvent(eventSlug), dynamicGroupTemplate);
     let locations = defaultEvent.locations ? (defaultEvent.locations as LocationObject[]) : [];
 
     // Get the preferred location type from the first user
@@ -330,7 +342,8 @@ export const getPublicEvent = async (
       enabledLayouts: [...bookerLayoutOptions],
       defaultLayout: BookerLayouts.MONTH_VIEW,
     } as BookerLayoutSettings;
-    const disableBookingTitle = !defaultEvent.isDynamic;
+    // ambyt: with a template the event title comes from the template, so no free-text title field.
+    const disableBookingTitle = !!dynamicGroupTemplate || !defaultEvent.isDynamic;
     const unPublishedOrgUser = users.find((user) => user.profile?.organization?.slug === null);
 
     let orgDetails: Pick<Team, "logoUrl" | "name"> | undefined;
