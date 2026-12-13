@@ -7,8 +7,8 @@ Unsere Änderungen liegen auf dem Branch `ambyt`, `main` bleibt ein unverändert
 
 | Änderung | Dateien | Warum |
 |---|---|---|
-| Gäste-Feld auch bei Gruppenlinks | `apps/web/modules/bookings/components/BookEventForm/BookingFields.tsx` | Leads bringen oft Kollegen mit. Der Server nimmt Gäste bei Gruppenlinks schon an, nur das Formular blendete das Feld aus |
-| Gruppenlink übernimmt das gleichnamige Event der ersten Person | `packages/features/eventtypes/lib/dynamicGroupTemplate.ts` (neu, mit Test), `getPublicEvent.ts`, `handleNewBooking/getEventType.ts`, `RegularBookingService.ts`, `slots/util.ts`, `eventTypeRepository.ts` | Cal.diy hat keine Teams. `/konrad+kerem/erstgespraech` zeigt nur Zeiten, an denen beide frei sind. Titel, Dauer und Buchungsfragen kommen aus Konrads Event `erstgespraech` |
+| Gäste-Feld auch bei Gruppenlinks | `apps/web/modules/bookings/components/BookEventForm/BookingFields.tsx`, `packages/features/eventtypes/lib/defaultEvents.ts` (`disableGuests`) | Leads bringen oft Kollegen mit. Der Server nimmt Gäste bei Gruppenlinks schon an, nur Formular und Vorlage des Gruppen-Events blendeten das Feld aus |
+| Gruppenlink übernimmt das gleichnamige Event der ersten Person | `packages/features/eventtypes/lib/dynamicGroupTemplate.ts` (neu, mit Test), `getPublicEvent.ts`, `handleNewBooking/getEventType.ts`, `RegularBookingService.ts`, `slots/util.ts`, `eventTypeRepository.ts`, `apps/web/server/lib/[user]/[type]/getServerSideProps.ts` (feste Dauer statt Auswahl) | Cal.diy hat keine Teams. `/konrad+kerem/erstgespraech` zeigt nur Zeiten, an denen beide frei sind. Titel, Dauer und Buchungsfragen kommen aus Konrads Event `erstgespraech` |
 
 Alle Stellen im Code sind mit `ambyt:` kommentiert.
 

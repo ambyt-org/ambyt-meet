@@ -72,7 +72,8 @@ const commons = {
   offsetStart: 0,
   locations: [{ type: DailyLocationType }],
   customInputs,
-  disableGuests: true,
+  // ambyt: group bookings accept guests (RegularBookingService adds them as attendees).
+  disableGuests: false,
   minimumBookingNotice: 120,
   schedule: null,
   timeZone: null,

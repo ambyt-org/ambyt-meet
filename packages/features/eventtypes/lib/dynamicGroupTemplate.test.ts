@@ -85,5 +85,6 @@ describe("applyDynamicGroupTemplate", () => {
       schedulingType: "COLLECTIVE",
     });
     expect(result.metadata?.multipleDuration).toBeUndefined();
+    expect(result.disableGuests).toBe(false);
   });
 });

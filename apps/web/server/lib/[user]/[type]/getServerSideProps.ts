@@ -170,7 +170,10 @@ async function getDynamicGroupPageProps(context: GetServerSidePropsContext) {
       ...eventData,
       metadata: {
         ...eventData.metadata,
-        multipleDuration: [15, 30, 45, 60, 90],
+        // ambyt: a group link backed by a template event (see dynamicGroupTemplate.ts) keeps the
+        // template's fixed duration; only the stock group event offers the duration picker.
+        multipleDuration:
+          eventData.slug === "dynamic" ? [15, 30, 45, 60, 90] : eventData.metadata?.multipleDuration,
       },
     },
     user: usernames.join("+"),
