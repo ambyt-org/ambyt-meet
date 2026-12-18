@@ -17,6 +17,7 @@ Unsere Änderungen liegen auf dem Branch `ambyt`, `main` bleibt ein unverändert
 | Gruppenbuchung zeigt auch später den Event-Titel | `bookings-single-view.getServerSideProps.tsx`, `packages/features/bookings/lib/getUserBooking.ts` (`dynamicEventSlugRef`) | Ohne `eventTypeSlug` im Link stand dort „Group Meeting“ |
 | Tab-Titel ohne leeres „\| \|“ bei Gruppenlinks | `apps/web/app/(booking-page-wrapper)/[user]/[type]/page.tsx` | Gruppenlinks haben keinen Profilnamen |
 | Datenschutz-Hinweis statt Zustimmung zu Nutzungsbedingungen | `BookEventForm.tsx`, `packages/i18n/locales/{de,en}/common.json` (`ambyt_booking_privacy_notice`), `.github/workflows/ambyt-docker.yml` (`NEXT_PUBLIC_WEBSITE_PRIVACY_POLICY_URL`) | Upstream verlinkte die Texte von Cal.com unter dem Namen ambyt. Wir haben keine Nutzungsbedingungen, die Buchung braucht keine Einwilligung. Link auf ambyt.de/datenschutz/#ambyt-meet, in allen Sprachen die deutsche Seite |
+| Telefonfeld startet mit +49 | `apps/web/components/phone-input/PhoneInput.tsx` (Fallback `de` statt `us`) | Das Land kommt upstream aus dem Header `x-vercel-ip-country`, den es nur bei Vercel gibt. Selbst gehostet stand deshalb immer +1 |
 
 Alle Stellen im Code sind mit `ambyt:` kommentiert.
 
