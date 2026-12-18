@@ -3248,6 +3248,7 @@
   "go_back_and_assign": "Zurück und zuweisen",
   "leave_without_assigning": "Ohne Zuordnung verlassen",
   "signing_up_terms": "Indem Sie fortfahren, stimmen Sie den <0>Nutzungsbedingungen</0> und der <1>Datenschutzerklärung</1> von {{appName}} zu.",
+  "ambyt_booking_privacy_notice": "Informationen zum Datenschutz finden Sie in unserer <0>Datenschutzerklärung</0>.",
   "proceeding_agreement": "Indem Sie fortfahren, stimmen Sie unseren",
   "terms": "Nutzungsbedingungen",
   "always_show_x_days": "Immer für {{x}} Tage verfügbar",

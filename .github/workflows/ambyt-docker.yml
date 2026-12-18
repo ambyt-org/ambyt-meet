@@ -89,6 +89,7 @@ jobs:
             NEXT_PUBLIC_API_V2_URL=http://localhost:5555/api/v2
             NEXT_PUBLIC_LICENSE_CONSENT=agree
             NEXT_PUBLIC_APP_NAME=ambyt
+            NEXT_PUBLIC_WEBSITE_PRIVACY_POLICY_URL=https://ambyt.de/datenschutz/#ambyt-meet
             CALCOM_TELEMETRY_DISABLED=1
             DATABASE_URL=postgresql://${{ env.POSTGRES_USER }}:${{ env.POSTGRES_PASSWORD }}@localhost:5432/${{ env.POSTGRES_DB }}
             DATABASE_DIRECT_URL=postgresql://${{ env.POSTGRES_USER }}:${{ env.POSTGRES_PASSWORD }}@localhost:5432/${{ env.POSTGRES_DB }}
